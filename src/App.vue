@@ -14,6 +14,7 @@ const title = ref("");
 const content = ref("");
 
 async function addNote() {
+  console.log("addNote triggered", title.value, content.value);
   const response = await fetch("http://localhost:3000/notes", {
     method: "POST",
     headers: {
@@ -31,6 +32,13 @@ async function getNote() {
   });
   notes.value = await response.json();
 }
+
+async function deleteNote(id: number) {
+  const response = await fetch("http://localhost:3000/notes", {
+    method: "DELETE",
+  });
+  await getNote();
+}
 </script>
 
 <template>
@@ -39,7 +47,7 @@ async function getNote() {
   </header>
   <div>
     <div>
-      <button v-on:click="addNote()" class="addnew">Add New Note</button>
+      <button @click="addNote" class="addnew">Add New Note</button>
 
       <input
         type="text"
@@ -58,10 +66,10 @@ async function getNote() {
     </div>
 
     <div class="container">
-      <div v-for="value in notes" class="note">
+      <div v-for="(value, index) in notes" class="note">
         <p>{{ value.title }}</p>
         <p>{{ value.content }}</p>
-        <button class="deleteB">Delete</button>
+        <button @click="deleteNote(index)" class="deleteB">Delete</button>
       </div>
     </div>
   </div>

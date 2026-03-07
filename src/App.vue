@@ -34,7 +34,7 @@ async function getNote() {
 }
 
 async function deleteNote(id: number) {
-  const response = await fetch("http://localhost:3000/notes", {
+  const response = await fetch("http://localhost:3000/notes/${id}", {
     method: "DELETE",
   });
   await getNote();

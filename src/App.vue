@@ -1,4 +1,37 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from "vue";
+import { onMounted } from "vue";
+
+onMounted(() => getNote());
+
+interface Note {
+  title: string;
+  content: string;
+}
+
+const notes = ref<Note[]>([]);
+const title = ref("");
+const content = ref("");
+
+async function addNote() {
+  const response = await fetch("http://localhost:3000/notes", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ content: content.value, title: title.value }),
+  });
+  title.value = "";
+  content.value = "";
+  await getNote();
+}
+async function getNote() {
+  const response = await fetch("http://localhost:3000/notes", {
+    method: "GET",
+  });
+  notes.value = await response.json();
+}
+</script>
 
 <template>
   <header>
@@ -6,27 +39,28 @@
   </header>
   <div>
     <div>
-      <button class="addnew">Add New Note</button>
+      <button v-on:click="addNote()" class="addnew">Add New Note</button>
 
-      <input type="text" name="title" id="" placeholder="title" />
-      <input type="text" name="content" id="" placeholder="text" />
+      <input
+        type="text"
+        name="title"
+        id=""
+        v-model="title"
+        placeholder="title"
+      />
+      <textarea
+        type="text"
+        name="content"
+        id=""
+        v-model="content"
+        placeholder="text"
+      />
     </div>
 
     <div class="container">
-      <div class="note">
-        <p>note 1</p>
-        <button class="deleteB">Delete</button>
-      </div>
-      <div class="note">
-        <p>note 2</p>
-        <button class="deleteB">Delete</button>
-      </div>
-      <div class="note">
-        <p>note 3</p>
-        <button class="deleteB">Delete</button>
-      </div>
-      <div class="note">
-        <p>note 4</p>
+      <div v-for="value in notes" class="note">
+        <p>{{ value.title }}</p>
+        <p>{{ value.content }}</p>
         <button class="deleteB">Delete</button>
       </div>
     </div>
@@ -103,6 +137,14 @@ input {
   display: block;
   margin: 1% auto;
   padding: 0.5% 2%;
+  background-color: rgba(128, 128, 128, 0.071);
+  border: 1px;
+  border-style: solid;
+}
+textarea {
+  display: block;
+  margin: 1% auto;
+  padding: 0.5% 2.5%;
   background-color: rgba(128, 128, 128, 0.071);
 }
 </style>

@@ -4,13 +4,12 @@
   <header>
     <h1>Notes 4U</h1>
   </header>
-  <body>
+  <div>
     <div>
       <button class="addnew">Add New Note</button>
-      <form action="">
-        <input type="text" name="title" id="" placeholder="title" />
-        <input type="text" name="content" id="" placeholder="text" />
-      </form>
+
+      <input type="text" name="title" id="" placeholder="title" />
+      <input type="text" name="content" id="" placeholder="text" />
     </div>
 
     <div class="container">
@@ -31,7 +30,7 @@
         <button class="deleteB">Delete</button>
       </div>
     </div>
-  </body>
+  </div>
 </template>
 
 <style scoped>
